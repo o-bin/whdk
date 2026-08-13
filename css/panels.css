@@ -1,0 +1,103 @@
+/* ==========================================================================
+   WHDK Panels CSS - Componentes Visuales del Workbench
+   REGLA ESTRICTA: Este archivo no debe superar las 150 líneas de código.
+   ========================================================================== */
+
+.wb-btn {
+    background-color: var(--wb-bg-main);
+    border-top: 1px solid var(--wb-border-light);
+    border-left: 1px solid var(--wb-border-light);
+    border-right: 1px solid var(--wb-border-darker);
+    border-bottom: 1px solid var(--wb-border-darker);
+    color: var(--wb-text-primary);
+    padding: 3px 10px;
+    font-size: 12px;
+    font-family: var(--wb-font-main);
+    cursor: pointer;
+    outline: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.wb-btn:hover {
+    background-color: #e4e0d8;
+}
+
+.wb-btn:active, .wb-btn.active {
+    border-top: 1px solid var(--wb-border-darker);
+    border-left: 1px solid var(--wb-border-darker);
+    border-right: 1px solid var(--wb-border-light);
+    border-bottom: 1px solid var(--wb-border-light);
+    background-color: #c4c0b8;
+    padding: 4px 9px 2px 11px;
+}
+
+.wb-btn:disabled {
+    color: var(--wb-text-muted);
+    cursor: not-allowed;
+}
+
+.toolbar-separator {
+    width: 1px;
+    height: 20px;
+    background-color: var(--wb-border-dark);
+    margin: 0 4px;
+}
+
+.toolbar-group {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.toolbar-label {
+    font-size: 11px;
+    color: var(--wb-text-primary);
+}
+
+.toolbar-input {
+    background-color: var(--wb-bg-input);
+    border: 1px solid var(--wb-border-dark);
+    font-family: var(--wb-font-mono);
+    font-size: 11px;
+    padding: 2px 4px;
+    width: 50px;
+}
+
+.telemetry-group {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+}
+
+.telemetry-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.telemetry-tag {
+    font-weight: bold;
+    color: var(--wb-text-muted);
+}
+
+.telemetry-value {
+    color: #004080;
+    font-weight: bold;
+}
+
+.panel-header {
+    background-color: var(--wb-bg-main);
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: bold;
+    border-bottom: 1px solid var(--wb-border-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.panel-body {
+    padding: 8px;
+}

@@ -1,0 +1,130 @@
+/* ==========================================================================
+   WHDK Workbench CSS - Tema de Ingeniería y Laboratorio
+   REGLA ESTRICTA: Este archivo no debe superar las 150 líneas de código.
+   ========================================================================== */
+
+:root {
+    --wb-bg-main: #d4d0c8;
+    --wb-bg-panel: #ece9d8;
+    --wb-bg-input: #ffffff;
+    --wb-bg-viewport: #202020;
+    --wb-border-light: #ffffff;
+    --wb-border-dark: #808080;
+    --wb-border-darker: #404040;
+    --wb-text-primary: #101010;
+    --wb-text-muted: #505050;
+    --wb-font-main: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    --wb-font-mono: "Consolas", "Courier New", Courier, monospace;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--wb-bg-main);
+    color: var(--wb-text-primary);
+    font-family: var(--wb-font-main);
+    font-size: 13px;
+    user-select: none;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+}
+
+.workbench-layout {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100vw;
+}
+
+.workbench-toolbar {
+    background-color: var(--wb-bg-main);
+    border-bottom: 2px groove var(--wb-border-light);
+    height: 36px;
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
+    gap: 8px;
+}
+
+.workbench-main {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+.workbench-panel {
+    background-color: var(--wb-bg-panel);
+    border: 1px solid var(--wb-border-dark);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.panel-left {
+    width: 280px;
+    min-width: 200px;
+    border-top: none;
+    border-bottom: none;
+    border-left: none;
+}
+
+.panel-section {
+    flex: 1;
+    border-bottom: 1px solid var(--wb-border-dark);
+    overflow-y: auto;
+}
+
+.workbench-viewport-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: #707070;
+    border-left: 2px inset var(--wb-border-light);
+    border-right: 2px inset var(--wb-border-light);
+    overflow: hidden;
+}
+
+.viewport-header {
+    background-color: var(--wb-bg-main);
+    padding: 4px 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--wb-border-dark);
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.viewport-canvas-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: auto;
+    background-color: #4a4a4a;
+    padding: 10px;
+}
+
+canvas#whdk-canvas {
+    background-color: var(--wb-bg-viewport);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    border: 1px solid #111111;
+    image-rendering: pixelated;
+}
+
+.workbench-footer {
+    background-color: var(--wb-bg-main);
+    border-top: 2px groove var(--wb-border-light);
+    height: 28px;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    font-family: var(--wb-font-mono);
+    font-size: 12px;
+    color: var(--wb-text-primary);
+}

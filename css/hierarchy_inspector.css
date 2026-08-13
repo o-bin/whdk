@@ -1,0 +1,106 @@
+/* ==========================================================================
+   WHDK Hierarchy & Inspector CSS - Interfaz Visual de Autoría
+   REGLA ESTRICTA: Este archivo no debe superar las 150 líneas de código.
+   ========================================================================== */
+
+.hierarchy-list {
+    list-style: none;
+    padding: 0;
+    margin: 4px 0;
+    max-height: 180px;
+    overflow-y: auto;
+    background-color: var(--wb-bg-input);
+    border: 1px solid var(--wb-border-dark);
+}
+
+.hierarchy-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 3px 6px;
+    cursor: pointer;
+    font-size: 11px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.hierarchy-item:hover {
+    background-color: #e8e8e8;
+}
+
+.hierarchy-item.selected {
+    background-color: #000080;
+    color: #ffffff;
+}
+
+.hierarchy-item .btn-delete {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #c00000;
+    font-weight: bold;
+    padding: 0 4px;
+}
+
+.hierarchy-item.selected .btn-delete {
+    color: #ff8080;
+}
+
+.inspector-card {
+    background-color: var(--wb-bg-main);
+    border: 1px solid var(--wb-border-dark);
+    margin-bottom: 8px;
+}
+
+.inspector-card-header {
+    background-color: #c0c0c0;
+    padding: 3px 6px;
+    font-weight: bold;
+    font-size: 11px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--wb-border-dark);
+}
+
+.inspector-field-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 4px;
+    gap: 4px;
+}
+
+.inspector-field-row label {
+    font-size: 11px;
+    flex: 1;
+}
+
+.inspector-input {
+    background-color: var(--wb-bg-input);
+    border: 1px solid var(--wb-border-dark);
+    font-family: var(--wb-font-mono);
+    font-size: 11px;
+    padding: 2px 4px;
+    width: 80px;
+}
+
+.inspector-input[type="color"] {
+    width: 32px;
+    height: 20px;
+    padding: 0;
+    cursor: pointer;
+}
+
+.inspector-select {
+    background-color: var(--wb-bg-input);
+    border: 1px solid var(--wb-border-dark);
+    font-size: 11px;
+    padding: 2px;
+    width: 90px;
+}
+
+.component-adder {
+    display: flex;
+    gap: 4px;
+    margin-top: 8px;
+}

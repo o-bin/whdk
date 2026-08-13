@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WHDK - Banco de Trabajo y Motor de Videojuegos</title>
+    <!-- Estilos del banco de trabajo y componentes visuales -->
+    <link rel="stylesheet" href="./css/workbench.css">
+    <link rel="stylesheet" href="./css/panels.css">
+    <link rel="stylesheet" href="./css/hierarchy_inspector.css">
+</head>
+<body>
+    <!-- Contenedor principal del banco de trabajo de laboratorio -->
+    <div id="workbench-container" class="workbench-layout">
+        <!-- Barra de herramientas superior -->
+        <header id="workbench-toolbar" class="workbench-toolbar"></header>
+
+        <!-- Área principal de trabajo -->
+        <main class="workbench-main">
+            <!-- Panel lateral izquierdo: Jerarquía e Inspector -->
+            <aside id="workbench-sidebar-left" class="workbench-panel panel-left">
+                <div id="hierarchy-container" class="panel-section"></div>
+                <div id="inspector-container" class="panel-section"></div>
+            </aside>
+
+            <!-- Área central del visor de renderizado -->
+            <section class="workbench-viewport-area">
+                <div class="viewport-header">
+                    <span class="viewport-title">Visor de Ejecución</span>
+                    <span id="viewport-resolution-label" class="viewport-info">800 x 600</span>
+                </div>
+                <div class="viewport-canvas-wrapper">
+                    <canvas id="whdk-canvas" width="800" height="600"></canvas>
+                </div>
+            </section>
+        </main>
+
+        <!-- Barra y panel inferior de telemetría y consola -->
+        <footer id="workbench-telemetry" class="workbench-footer"></footer>
+    </div>
+
+    <!-- Módulo de arranque de la aplicación web del motor -->
+    <script type="module" src="./app.js"></script>
+</body>
+</html>
