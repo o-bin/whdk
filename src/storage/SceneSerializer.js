@@ -11,13 +11,15 @@ import { ShapeComponent } from "../components/ShapeComponent.js";
 import { MotionComponent } from "../components/MotionComponent.js";
 import { ColliderComponent } from "../components/ColliderComponent.js";
 import { KeyboardControllerComponent } from "../components/KeyboardControllerComponent.js";
+import { EventBindingComponent } from "../components/EventBindingComponent.js";
 
 const DEFAULT_REGISTRY = {
     Transform: () => new TransformComponent(),
     Shape: () => new ShapeComponent(),
     Motion: () => new MotionComponent(),
     Collider: () => new ColliderComponent(),
-    KeyboardController: () => new KeyboardControllerComponent()
+    KeyboardController: () => new KeyboardControllerComponent(),
+    EventBinding: () => new EventBindingComponent()
 };
 
 export class SceneSerializer {

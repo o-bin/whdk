@@ -1,0 +1,117 @@
+/* ==========================================================================
+   WHDK Smartphone CSS - Compatibilidad y Vista Vertical para Teléfonos
+   REGLA ESTRICTA: Este archivo no debe superar las 150 líneas de código.
+   ========================================================================== */
+
+/* Reglas comunes de adaptación para smartphone (modo manual o media query) */
+@media (max-width: 768px) {
+    body { overflow-y: auto !important; overflow-x: hidden !important; height: auto !important; min-height: 100vh; }
+    .workbench-layout { height: auto !important; min-height: 100vh; }
+    .workbench-toolbar { height: auto !important; flex-wrap: wrap; padding: 6px 8px; gap: 6px; }
+    .workbench-toolbar .wb-btn { padding: 5px 8px; font-size: 11px; min-height: 28px; }
+    .workbench-main { flex-direction: column !important; overflow: visible !important; flex: none !important; }
+    .workbench-viewport-area { order: 1; border-left: none !important; border-right: none !important; border-bottom: 2px inset var(--wb-border-light); width: 100%; }
+    .viewport-canvas-wrapper { padding: 4px; min-height: 260px; touch-action: none; background-color: #383838; }
+    canvas#whdk-canvas { max-width: 100%; height: auto !important; touch-action: none; }
+    .panel-left { order: 2; width: 100% !important; min-width: 100% !important; border-right: none !important; border-bottom: 1px solid var(--wb-border-dark); }
+    .panel-section { max-height: none !important; overflow: visible !important; }
+    .hierarchy-list { max-height: 140px; }
+    .hierarchy-item { padding: 5px 8px; font-size: 12px; }
+    .inspector-input[type="checkbox"] { width: 16px; height: 16px; cursor: pointer; }
+    .workbench-footer { order: 3; height: auto !important; flex-wrap: wrap; padding: 6px 8px; font-size: 11px; }
+    .telemetry-group { flex-wrap: wrap; gap: 6px 12px; }
+}
+
+/* Modo Phone forzado mediante clase .phone-mode en el contenedor */
+.phone-mode.workbench-layout,
+.phone-mode .workbench-layout {
+    height: auto !important;
+    min-height: 100vh;
+    max-width: 480px;
+    margin: 0 auto;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+    border-left: 2px solid var(--wb-border-darker);
+    border-right: 2px solid var(--wb-border-darker);
+}
+
+.phone-mode .workbench-toolbar {
+    height: auto !important;
+    flex-wrap: wrap;
+    padding: 6px 8px;
+    gap: 6px;
+}
+
+.phone-mode .workbench-toolbar .wb-btn {
+    padding: 5px 8px;
+    font-size: 11px;
+    min-height: 28px;
+}
+
+.phone-mode .workbench-main {
+    flex-direction: column !important;
+    overflow: visible !important;
+    flex: none !important;
+}
+
+.phone-mode .workbench-viewport-area {
+    order: 1;
+    border-left: none !important;
+    border-right: none !important;
+    border-bottom: 2px inset var(--wb-border-light);
+    width: 100%;
+}
+
+.phone-mode .viewport-canvas-wrapper {
+    padding: 6px;
+    min-height: 280px;
+    touch-action: none;
+    background-color: #383838;
+}
+
+.phone-mode canvas#whdk-canvas {
+    max-width: 100%;
+    height: auto !important;
+    touch-action: none;
+}
+
+.phone-mode .panel-left {
+    order: 2;
+    width: 100% !important;
+    min-width: 100% !important;
+    border-right: none !important;
+    border-bottom: 1px solid var(--wb-border-dark);
+}
+
+.phone-mode .panel-section {
+    max-height: none !important;
+    overflow: visible !important;
+}
+
+.phone-mode .hierarchy-list {
+    max-height: 140px;
+}
+
+.phone-mode .hierarchy-item {
+    padding: 5px 8px;
+    font-size: 12px;
+}
+
+.phone-mode .workbench-footer {
+    order: 3;
+    height: auto !important;
+    flex-wrap: wrap;
+    padding: 6px 8px;
+    font-size: 11px;
+}
+
+.phone-mode .telemetry-group {
+    flex-wrap: wrap;
+    gap: 6px 12px;
+}
+
+.inspector-input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    margin-right: 4px;
+}

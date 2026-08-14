@@ -10,6 +10,7 @@ import { Renderer2D } from "./src/rendering/Renderer2D.js";
 import { Workbench } from "./src/ui/Workbench.js";
 import { PhysicsWorld } from "./src/physics/PhysicsWorld.js";
 import { InputManager } from "./src/input/InputManager.js";
+import { TouchController } from "./src/input/TouchController.js";
 
 // 1. Instanciación del motor con configuración general
 const engine = new Engine({
@@ -32,22 +33,25 @@ const workbench = new Workbench(engine, sceneManager);
 // 6. Subsistema de renderizado 2D
 const renderer = new Renderer2D(workbench.canvas);
 
-// 7. Conexión del ciclo de actualización del motor con la escena, física e input
+// 7. Subsistema modular de control táctil para smartphones
+const touchController = new TouchController(workbench.canvas, engine, sceneManager, inputManager);
+
+// 8. Conexión del ciclo de actualización del motor con la escena, física e input
 engine.onUpdate((dt) => {
     sceneManager.update(dt);
     physicsWorld.step(sceneManager.getActiveScene(), dt);
     inputManager.update();
 });
 
-// 8. Reiniciar estados de entrada al resetear el motor
+// 9. Reiniciar estados de entrada al resetear el motor
 engine.events.on("engine:reset", () => {
     inputManager.reset();
 });
 
-// 9. Conexión del ciclo de renderizado del motor con el lienzo
+// 10. Conexión del ciclo de renderizado del motor con el lienzo
 engine.onRender(() => {
     renderer.renderScene(sceneManager.getActiveScene());
 });
 
-// 10. Arrancar el bucle del motor
+// 11. Arrancar el bucle del motor
 engine.start();

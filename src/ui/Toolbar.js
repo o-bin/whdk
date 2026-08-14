@@ -1,6 +1,6 @@
 /**
  * WHDK - Toolbar.js
- * Barra de control de ejecución del banco de trabajo (Play/Pause/Step/Reset/Escala).
+ * Barra de control de ejecución del banco de trabajo (Play/Pause/Step/Reset/Escala/Phone).
  * REGLA ESTRICTA: Este archivo no debe superar las 150 líneas de código.
  */
 
@@ -14,6 +14,7 @@ export class Toolbar {
         this.btnReset = null;
         this.btnSave = null;
         this.btnLoad = null;
+        this.btnPhone = null;
         this.scaleInput = null;
 
         this.render();
@@ -36,6 +37,10 @@ export class Toolbar {
             </div>
             <div class="toolbar-separator"></div>
             <div class="toolbar-group">
+                <button id="tb-btn-phone" class="wb-btn" title="Alternar vista para Smartphone">Phone</button>
+            </div>
+            <div class="toolbar-separator"></div>
+            <div class="toolbar-group">
                 <label for="tb-input-scale" class="toolbar-label">Escala Temporal:</label>
                 <input id="tb-input-scale" class="toolbar-input" type="number" step="0.1" min="0" max="10" value="1.0">
                 <span class="toolbar-label">x</span>
@@ -48,6 +53,7 @@ export class Toolbar {
         this.btnReset = this.container.querySelector("#tb-btn-reset");
         this.btnSave = this.container.querySelector("#tb-btn-save");
         this.btnLoad = this.container.querySelector("#tb-btn-load");
+        this.btnPhone = this.container.querySelector("#tb-btn-phone");
         this.scaleInput = this.container.querySelector("#tb-input-scale");
     }
 
@@ -78,6 +84,14 @@ export class Toolbar {
 
         this.btnLoad.addEventListener("click", () => {
             this.engine.events.emit("scene:request-load");
+        });
+
+        this.btnPhone.addEventListener("click", () => {
+            this.engine.events.emit("ui:toggle-phone-mode");
+        });
+
+        this.engine.events.on("ui:phone-mode-changed", (isPhone) => {
+            if (this.btnPhone) this.btnPhone.classList.toggle("active", isPhone);
         });
 
         this.scaleInput.addEventListener("input", (e) => {

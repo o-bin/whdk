@@ -145,7 +145,6 @@ Abre `http://localhost:8000` (o el puerto indicado) en tu navegador para comenza
 - [x] **Fase 3: Subsistema de Colisiones y Física 2D**
 - [x] **Fase 4: Subsistema de Control por Teclado e Interactividad**
 - [x] **Fase 5: Persistencia y Serialización de Escenas (`.whdk.json`)**
-- [ ] **Fase 6: Subsistema de Audio Sintético (WebAudio) y Límites de Escenario (`BoundaryComponent`)**
 
 ---
 
