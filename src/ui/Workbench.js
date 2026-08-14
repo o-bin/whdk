@@ -16,7 +16,9 @@ export class Workbench {
         this.engine = engine;
         this.sceneManager = sceneManager;
         this.options = options;
+        this.isPhoneMode = false;
 
+        this.mainContainer = document.getElementById(options.layoutId || "workbench-container");
         this.canvas = document.getElementById(options.canvasId || "whdk-canvas");
         this.toolbarContainer = document.getElementById(options.toolbarId || "workbench-toolbar");
         this.telemetryContainer = document.getElementById(options.telemetryId || "workbench-telemetry");
@@ -53,7 +55,17 @@ export class Workbench {
         }
 
         if (this.inspectorContainer) {
-            this.inspector = new InspectorPanel(this.inspectorContainer, this.engine);
+            this.inspector = new InspectorPanel(this.inspectorContainer, this.engine, this.sceneManager);
+        }
+
+        if (this.engine) {
+            this.engine.events.on("ui:toggle-phone-mode", () => {
+                this.isPhoneMode = !this.isPhoneMode;
+                if (this.mainContainer) {
+                    this.mainContainer.classList.toggle("phone-mode", this.isPhoneMode);
+                }
+                this.engine.events.emit("ui:phone-mode-changed", this.isPhoneMode);
+            });
         }
 
         if (this.engine && this.sceneManager) {

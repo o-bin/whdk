@@ -4,9 +4,21 @@
  * REGLA ESTRICTA: Este archivo no debe superar las 150 líneas de código.
  */
 
+let defaultInstance = null;
+
 export class EventBus {
     constructor() {
         this.listeners = new Map();
+        if (!defaultInstance) {
+            defaultInstance = this;
+        }
+    }
+
+    static getInstance() {
+        if (!defaultInstance) {
+            defaultInstance = new EventBus();
+        }
+        return defaultInstance;
     }
 
     on(event, callback) {

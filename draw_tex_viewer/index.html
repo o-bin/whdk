@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>draw_text Viewer</title>
+    <style>
+        body {
+            background-color: #121212;
+            color: #ffffff;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .viewer-card {
+            background-color: #1e1e1e;
+            border: 1px solid #3d3d3d;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+        }
+
+        canvas {
+            image-rendering: pixelated;
+            border: 1px solid #3d3d3d;
+            background-color: #000000;
+        }
+
+        .label {
+            font-size: 0.8rem;
+            color: #888888;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="viewer-card">
+        <div class="label">draw_text Render Engine</div>
+        <canvas id="displayCanvas"></canvas>
+    </div>
+
+    <script>
+        /**
+         * USER INSTRUCTION: 
+         * Paste your generated DT1 code string into the RAW_DATA variable below!
+         */
+        const RAW_DATA = "DT1;16x16;#ffffff,#613583;.....................................................0000000........0...............0...............0...............0...............0...............0...............0................1010101....................................................................";
+
+        const DISPLAY_SCALE = 16; // Scale up for viewing clarity
+
+        function renderDrawTextEngine(encodedData, canvasId) {
+            const canvas = document.getElementById(canvasId);
+            const ctx = canvas.getContext('2d');
+
+            if (!encodedData.startsWith("DT1;")) {
+                console.error("Invalid format! Data must start with DT1;");
+                return;
+            }
+
+            // Split format parts
+            const parts = encodedData.split(';');
+            const dimensions = parts[1].split('x');
+            const width = parseInt(dimensions[0]);
+            const height = parseInt(dimensions[1]);
+            const palette = parts[2] ? parts[2].split(',') : [];
+            const pixelData = parts[3];
+
+            // Canvas resize logic
+            canvas.width = width * DISPLAY_SCALE;
+            canvas.height = height * DISPLAY_SCALE;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Algorithmic Drawing Execution
+            for (let i = 0; i < pixelData.length; i++) {
+                const char = pixelData[i];
+                if (char !== '.') {
+                    const paletteIndex = parseInt(char, 36);
+                    const color = palette[paletteIndex];
+
+                    const x = i % width;
+                    const y = Math.floor(i / width);
+
+                    ctx.fillStyle = color;
+                    ctx.fillRect(x * DISPLAY_SCALE, y * DISPLAY_SCALE, DISPLAY_SCALE, DISPLAY_SCALE);
+                }
+            }
+        }
+
+        // Render drawing on load
+        renderDrawTextEngine(RAW_DATA, 'displayCanvas');
+    </script>
+</body>
+
+</html>

@@ -22,8 +22,10 @@ export { ShapeComponent } from "./components/ShapeComponent.js";
 export { MotionComponent } from "./components/MotionComponent.js";
 export { ColliderComponent } from "./components/ColliderComponent.js";
 export { KeyboardControllerComponent } from "./components/KeyboardControllerComponent.js";
+export { EventBindingComponent } from "./components/EventBindingComponent.js";
 
 export { InputManager } from "./input/InputManager.js";
+export { TouchController } from "./input/TouchController.js";
 
 export { CollisionDetector } from "./physics/CollisionDetector.js";
 export { CollisionSolver } from "./physics/CollisionSolver.js";

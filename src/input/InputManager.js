@@ -118,6 +118,18 @@ export class InputManager {
         this.keysReleased.clear();
     }
 
+    setVirtualKey(keyStr, isDown) {
+        const norm = this.normalize(keyStr);
+        if (!norm) return;
+        if (isDown) {
+            if (!this.keysDown.has(norm)) this.keysPressed.add(norm);
+            this.keysDown.add(norm);
+        } else {
+            if (this.keysDown.has(norm)) this.keysReleased.add(norm);
+            this.keysDown.delete(norm);
+        }
+    }
+
     reset() {
         this.keysDown.clear();
         this.keysPressed.clear();
